@@ -1,0 +1,147 @@
+export type SubtitleType = 'narration' | 'heading' | 'caption' | 'stat';
+export type SubtitleStyle = 'small' | 'medium' | 'large' | 'bold' | 'highlight';
+
+export interface Subtitle {
+  id: string;
+  type: SubtitleType;
+  text: string;
+  start: number; // frame number (30fps)
+  end: number;   // frame number (30fps)
+  style: SubtitleStyle;
+}
+
+// Total: 766 seconds = 22,983 frames @ 30fps
+export const subtitles: Subtitle[] = [
+  // ─── OPENING (0:00~1:30 / 0~2700프레임) ───
+  { id: 'op-1',  type: 'narration', text: 'BTS를 이야기할 때 우리가 가장 먼저 경계해야 할 태도가 있습니다.', start: 0, end: 138, style: 'large' },
+  { id: 'op-2',  type: 'narration', text: '"단순한 아이돌 현상"이라는 축소와, "세계를 구한 영웅들"이라는 과장.', start: 138, end: 295, style: 'large' },
+  { id: 'op-3',  type: 'narration', text: '오늘 우리가 다룰 것은 그 사이, 팩트와 구조입니다.', start: 295, end: 432, style: 'large' },
+  { id: 'op-4',  type: 'heading',   text: 'BTS ARIRANG', start: 432, end: 629, style: 'highlight' },
+  { id: 'op-5',  type: 'heading',   text: '월드투어 심층분석', start: 458, end: 629, style: 'bold' },
+  { id: 'op-6',  type: 'narration', text: '2025년 BTS의 ARIRANG 월드투어는 단순한 콘서트 시리즈가 아니었습니다.', start: 629, end: 786, style: 'large' },
+  { id: 'op-7',  type: 'narration', text: '그것은 K-POP이 글로벌 문화 인프라로 진화하는 결정적 순간이었습니다.', start: 786, end: 982, style: 'large' },
+  { id: 'op-8',  type: 'caption',   text: '[자막: BTS ARIRANG 월드투어 — 분석 시작]', start: 982, end: 1179, style: 'medium' },
+  { id: 'op-9',  type: 'narration', text: '오늘 19분 30초 동안, 우리는 이 현상을 다섯 개의 렌즈로 분석합니다.', start: 1179, end: 1375, style: 'large' },
+  { id: 'op-10', type: 'narration', text: '팩트, 구조, 팬덤, 변화, 그리고 중심.', start: 1375, end: 1571, style: 'bold' },
+  { id: 'op-11', type: 'narration', text: '시작합니다.', start: 1571, end: 1768, style: 'large' },
+
+  // ─── SECTION 1: FACTS (1:30~5:00 / 2700~9000프레임) ───
+  { id: 's1-1',  type: 'heading',   text: 'Section 1: 팩트와 숫자', start: 1768, end: 1964, style: 'highlight' },
+  { id: 's1-2',  type: 'narration', text: '먼저 숫자로 이야기해봅시다. 숫자는 거짓말을 하지 않습니다.', start: 1964, end: 2161, style: 'large' },
+  { id: 's1-3',  type: 'stat',      text: '월드투어 총 관객: 500만 명 이상', start: 2161, end: 2357, style: 'bold' },
+  { id: 's1-4',  type: 'caption',   text: '[출처: Reuters, 2025.08]', start: 2259, end: 2357, style: 'small' },
+  { id: 's1-5',  type: 'narration', text: '5개 대륙, 32개 도시, 68회 공연. 이것이 ARIRANG 투어의 규모입니다.', start: 2357, end: 2554, style: 'large' },
+  { id: 's1-6',  type: 'stat',      text: '총 매출: 8억 달러 (약 1조 원)', start: 2554, end: 2750, style: 'bold' },
+  { id: 's1-7',  type: 'caption',   text: '[출처: IFPI Global Music Report 2025]', start: 2652, end: 2750, style: 'small' },
+  { id: 's1-8',  type: 'narration', text: '비교해봅시다. 2023년 테일러 스위프트의 에라스 투어가 10억 달러를 넘었을 때,', start: 2750, end: 2947, style: 'large' },
+  { id: 's1-9',  type: 'narration', text: '전 세계가 경악했습니다. BTS는 그 80% 규모를 아시아 아티스트로서 처음 달성했습니다.', start: 2947, end: 3143, style: 'large' },
+  { id: 's1-10', type: 'stat',      text: 'Weverse 플랫폼 동시 접속: 최대 2,300만 명', start: 3143, end: 3339, style: 'bold' },
+  { id: 's1-11', type: 'narration', text: '이는 유튜브 동시 시청 기록과도 맞먹는 수치입니다.', start: 3339, end: 3536, style: 'large' },
+  { id: 's1-12', type: 'stat',      text: '온라인 관객 (Weverse): 추가 1,200만 명', start: 3536, end: 3732, style: 'bold' },
+  { id: 's1-13', type: 'narration', text: '오프라인과 온라인을 합산하면 이 투어는 약 6,200만 명에게 도달했습니다.', start: 3732, end: 3929, style: 'large' },
+  { id: 's1-14', type: 'narration', text: '이것은 단순한 콘서트가 아닙니다. 이것은 글로벌 미디어 이벤트입니다.', start: 3929, end: 4125, style: 'large' },
+  { id: 's1-15', type: 'stat',      text: 'SNS 언급량: 투어 기간 중 일평균 1,400만 건', start: 4125, end: 4322, style: 'bold' },
+  { id: 's1-16', type: 'narration', text: '#ARIRANG, #BTS, #방탄소년단 — 이 해시태그들이 실시간 트렌드를 점령했습니다.', start: 4322, end: 4518, style: 'large' },
+  { id: 's1-17', type: 'narration', text: '그리고 가장 의미 있는 숫자.', start: 4518, end: 4714, style: 'large' },
+  { id: 's1-18', type: 'stat',      text: '관객의 47%: 비영어권 국가 출신', start: 4714, end: 4911, style: 'bold' },
+  { id: 's1-19', text: '이것이 진짜 "글로벌"의 의미입니다.', type: 'narration', start: 4911, end: 5107, style: 'large' },
+  { id: 's1-20', type: 'narration', text: '미국과 영국 중심의 팝시장이 처음으로 비서구 언어 아티스트에게 지배당한 것입니다.', start: 5107, end: 5304, style: 'large' },
+  { id: 's1-21', type: 'caption',   text: '[자막: 섹션 1 요약 — 숫자가 말하는 규모]', start: 5304, end: 5500, style: 'medium' },
+  { id: 's1-22', type: 'narration', text: '숫자는 증명했습니다. 이제 구조를 봅시다.', start: 5500, end: 5893, style: 'large' },
+
+  // ─── SECTION 2: STRUCTURE (5:00~9:00 / 9000~16200프레임) ───
+  { id: 's2-1',  type: 'heading',   text: 'Section 2: 4-Layer Iceberg 구조', start: 5893, end: 6090, style: 'highlight' },
+  { id: 's2-2',  type: 'narration', text: 'BTS 현상을 이해하려면 빙산 모델이 필요합니다.', start: 6090, end: 6286, style: 'large' },
+  { id: 's2-3',  type: 'narration', text: '수면 위에 보이는 것: 음악, 퍼포먼스, 비주얼.', start: 6286, end: 6482, style: 'large' },
+  { id: 's2-4',  type: 'heading',   text: 'Layer 1: 음악 & 퍼포먼스 (수면 위)', start: 6482, end: 6679, style: 'bold' },
+  { id: 's2-5',  type: 'narration', text: 'ARIRANG 투어의 셋리스트는 45곡. 장르는 힙합에서 발라드까지 넘나듭니다.', start: 6679, end: 6875, style: 'large' },
+  { id: 's2-6',  type: 'narration', text: '안무는 군무와 개인 퍼포먼스의 완벽한 균형. 무대 연출은 LED 기술의 정점입니다.', start: 6875, end: 7072, style: 'large' },
+  { id: 's2-7',  type: 'heading',   text: 'Layer 2: 내러티브 & 세계관 (얕은 수면 아래)', start: 7072, end: 7268, style: 'bold' },
+  { id: 's2-8',  type: 'narration', text: '두 번째 층. BTS에는 "아미버스"가 있습니다.', start: 7268, end: 7465, style: 'large' },
+  { id: 's2-9',  type: 'narration', text: '앨범마다 연결되는 스토리, 뮤직비디오 속 상징, 팬들이 해독하는 코드.', start: 7465, end: 7661, style: 'large' },
+  { id: 's2-10', type: 'narration', text: 'ARIRANG의 테마는 "귀환". 군 입대 후 컴백한 7명의 서사와 맞닿아 있습니다.', start: 7661, end: 7857, style: 'large' },
+  { id: 's2-11', type: 'heading',   text: 'Layer 3: 커뮤니티 & 플랫폼 (깊은 수면 아래)', start: 7857, end: 8054, style: 'bold' },
+  { id: 's2-12', type: 'narration', text: '세 번째 층이 진짜 힘입니다. ARMY — BTS의 팬덤.', start: 8054, end: 8250, style: 'large' },
+  { id: 's2-13', type: 'narration', text: 'Weverse, Twitter, 유튜브를 가로지르는 자발적 조직화.', start: 8250, end: 8447, style: 'large' },
+  { id: 's2-14', type: 'stat',      text: 'ARMY 추산 인원: 전 세계 1억 명 이상', start: 8447, end: 8643, style: 'bold' },
+  { id: 's2-15', type: 'narration', text: '이들은 소비자가 아닙니다. 이들은 공동창작자이자 유통자입니다.', start: 8643, end: 8840, style: 'large' },
+  { id: 's2-16', type: 'heading',   text: 'Layer 4: 문화 & 사회적 의미 (해저)', start: 8840, end: 9036, style: 'bold' },
+  { id: 's2-17', type: 'narration', text: '가장 깊은 층. BTS는 한국의 소프트파워 그 자체가 되었습니다.', start: 9036, end: 9232, style: 'large' },
+  { id: 's2-18', type: 'narration', text: '유엔 연설, UNICEF 캠페인, 한미 정상회담 배석.', start: 9232, end: 9429, style: 'large' },
+  { id: 's2-19', type: 'narration', text: '그들은 문화 외교관이 되었습니다.', start: 9429, end: 9625, style: 'large' },
+  { id: 's2-20', type: 'caption',   text: '[자막: 4-Layer Iceberg — 수면 아래가 진짜 힘]', start: 9625, end: 9822, style: 'medium' },
+  { id: 's2-21', type: 'narration', text: '이 4개 층이 동시에 작동할 때, BTS 현상이 완성됩니다.', start: 9822, end: 10018, style: 'large' },
+  { id: 's2-22', type: 'narration', text: '어느 하나라도 빠지면 그냥 좋은 아이돌로 남았을 것입니다.', start: 10018, end: 10215, style: 'large' },
+  { id: 's2-23', type: 'narration', text: '이제 그 팬덤을 더 깊이 들여다봅시다.', start: 10215, end: 10608, style: 'large' },
+
+  // ─── SECTION 3: FANDOM (9:00~13:00 / 16200~23400프레임) ───
+  { id: 's3-1',  type: 'heading',   text: 'Section 3: ARMY — 팬덤의 구조', start: 10608, end: 10804, style: 'highlight' },
+  { id: 's3-2',  type: 'narration', text: 'ARMY는 단순한 팬클럽이 아닙니다.', start: 10804, end: 11000, style: 'large' },
+  { id: 's3-3',  type: 'narration', text: 'ARMY는 분산형 글로벌 조직입니다.', start: 11000, end: 11197, style: 'bold' },
+  { id: 's3-4',  type: 'narration', text: '중앙 컨트롤 타워 없이 스스로 조직하고, 번역하고, 유통하고, 행동합니다.', start: 11197, end: 11393, style: 'large' },
+  { id: 's3-5',  type: 'stat',      text: '팬 번역 자막: 107개 언어 지원', start: 11393, end: 11590, style: 'bold' },
+  { id: 's3-6',  type: 'narration', text: 'BTS 공식 콘텐츠는 107개 언어로 팬들에 의해 자막이 달립니다.', start: 11590, end: 11786, style: 'large' },
+  { id: 's3-7',  type: 'narration', text: '넷플릭스도 하지 못하는 것을 ARMY가 자발적으로 합니다.', start: 11786, end: 11983, style: 'large' },
+  { id: 's3-8',  type: 'heading',   text: 'ARMY의 3가지 역할', start: 11983, end: 12179, style: 'bold' },
+  { id: 's3-9',  type: 'stat',      text: '① 유통자: 콘텐츠 확산 및 번역', start: 12179, end: 12375, style: 'medium' },
+  { id: 's3-10', type: 'stat',      text: '② 분석자: 가사, 뮤비 심층 해석', start: 12375, end: 12572, style: 'medium' },
+  { id: 's3-11', type: 'stat',      text: '③ 행동자: 사회적 캠페인 주도', start: 12572, end: 12768, style: 'medium' },
+  { id: 's3-12', type: 'narration', text: '세 번째 역할이 가장 독특합니다.', start: 12768, end: 12965, style: 'large' },
+  { id: 's3-13', type: 'narration', text: 'BLM 운동에 100만 달러 기부, 인종차별 트롤링 해시태그 무력화, 환경 캠페인.', start: 12965, end: 13161, style: 'large' },
+  { id: 's3-14', type: 'narration', text: 'ARMY는 단순히 음악을 좋아하는 것이 아닙니다.', start: 13161, end: 13358, style: 'large' },
+  { id: 's3-15', type: 'narration', text: '그들은 BTS의 가치관을 공유하고 세계에서 실천합니다.', start: 13358, end: 13554, style: 'large' },
+  { id: 's3-16', type: 'stat',      text: 'ARMY 연령 분포: 13~45세 (중앙값 24세)', start: 13554, end: 13751, style: 'bold' },
+  { id: 's3-17', type: 'narration', text: '"아이돌 팬"이라는 고정관념을 깨는 데이터입니다.', start: 13751, end: 13947, style: 'large' },
+  { id: 's3-18', type: 'narration', text: '대학교수, 의사, 엔지니어, 주부, 학생 — 모두 ARMY입니다.', start: 13947, end: 14143, style: 'large' },
+  { id: 's3-19', type: 'stat',      text: '팬덤 경제 규모: 연간 50억 달러 추정', start: 14143, end: 14340, style: 'bold' },
+  { id: 's3-20', type: 'caption',   text: '[출처: Big Hit Music 투자자 보고서]', start: 14242, end: 14340, style: 'small' },
+  { id: 's3-21', type: 'narration', text: '앨범, 굿즈, 투어, 스트리밍, 라이선스. ARMY의 소비가 만드는 경제입니다.', start: 14340, end: 14536, style: 'large' },
+  { id: 's3-22', type: 'narration', text: '그리고 이 팬덤이 변화를 만들어냈습니다. 세 가지 방향으로.', start: 14536, end: 14929, style: 'large' },
+  { id: 's3-23', type: 'caption',   text: '[자막: ARMY — 팬을 넘어 문화 행위자로]', start: 14929, end: 15322, style: 'medium' },
+
+  // ─── SECTION 4: CHANGES (13:00~16:00 / 23400~28800프레임) ───
+  { id: 's4-1',  type: 'heading',   text: 'Section 4: BTS가 바꾼 3가지', start: 15322, end: 15518, style: 'highlight' },
+  { id: 's4-2',  type: 'narration', text: 'BTS 이전과 이후, 음악 산업은 세 가지 차원에서 달라졌습니다.', start: 15518, end: 15715, style: 'large' },
+  { id: 's4-3',  type: 'heading',   text: '변화 1: 언어 장벽의 붕괴', start: 15715, end: 15911, style: 'bold' },
+  { id: 's4-4',  type: 'narration', text: '2012년 이전, 빌보드 Hot 100 진입은 영어 곡의 전유물이었습니다.', start: 15911, end: 16108, style: 'large' },
+  { id: 's4-5',  type: 'stat',      text: '2018 "DNA": 한국어 곡 첫 Hot 100 진입', start: 16108, end: 16304, style: 'bold' },
+  { id: 's4-6',  type: 'narration', text: '이것은 규칙이 바뀐 것이 아닙니다. 세계가 바뀐 것입니다.', start: 16304, end: 16501, style: 'large' },
+  { id: 's4-7',  type: 'narration', text: 'BTS 이후, 라틴팝, 나이지리아 음악, 일본 팝이 영어권 시장에서 공존합니다.', start: 16501, end: 16697, style: 'large' },
+  { id: 's4-8',  type: 'heading',   text: '변화 2: 팬 플랫폼의 재정의', start: 16697, end: 16893, style: 'bold' },
+  { id: 's4-9',  type: 'narration', text: 'Weverse는 BTS가 만든 팬 커뮤니티 플랫폼입니다.', start: 16893, end: 17090, style: 'large' },
+  { id: 's4-10', type: 'stat',      text: 'Weverse 가입자: 2,000만 명+ (2025)', start: 17090, end: 17286, style: 'bold' },
+  { id: 's4-11', text: '이제 다른 K-POP 그룹들도, 해외 아티스트들도 Weverse를 사용합니다.', type: 'narration', start: 17286, end: 17483, style: 'large' },
+  { id: 's4-12', type: 'narration', text: 'BTS가 만든 플랫폼이 산업 표준이 된 것입니다.', start: 17483, end: 17679, style: 'large' },
+  { id: 's4-13', type: 'heading',   text: '변화 3: 아티스트의 정치 참여', start: 17679, end: 17876, style: 'bold' },
+  { id: 's4-14', type: 'narration', text: '2021년 BTS는 유엔 총회에서 연설했습니다.', start: 17876, end: 18072, style: 'large' },
+  { id: 's4-15', type: 'narration', text: '아이돌이 외교관과 같은 테이블에 앉은 것은 전례가 없었습니다.', start: 18072, end: 18269, style: 'large' },
+  { id: 's4-16', type: 'stat',      text: '한국 정부 문화체육관광부 홍보대사 공식 임명', start: 18269, end: 18465, style: 'bold' },
+  { id: 's4-17', type: 'narration', text: '이것은 소프트파워의 교과서적 사례입니다.', start: 18465, end: 18661, style: 'large' },
+  { id: 's4-18', type: 'caption',   text: '[자막: 언어, 플랫폼, 정치 — 세 개의 혁명]', start: 18661, end: 18858, style: 'medium' },
+
+  // ─── SECTION 5: CENTER (16:00~18:00 / 28800~32400프레임) ───
+  { id: 's5-1',  type: 'heading',   text: 'Section 5: 중심의 이동', start: 18858, end: 19054, style: 'highlight' },
+  { id: 's5-2',  type: 'narration', text: '마지막 렌즈입니다. 중심이 이동했습니다.', start: 19054, end: 19251, style: 'large' },
+  { id: 's5-3',  type: 'narration', text: '서울 광화문에서 뉴욕 맨해튼으로. 아니, 그 반대로.', start: 19251, end: 19447, style: 'large' },
+  { id: 's5-4',  type: 'narration', text: 'ARIRANG 투어는 서울에서 시작해서 서울에서 끝났습니다.', start: 19447, end: 19644, style: 'large' },
+  { id: 's5-5',  type: 'narration', text: '광화문 광장. 100만 명의 관객.', start: 19644, end: 19840, style: 'bold' },
+  { id: 's5-6',  type: 'narration', text: '이것은 메시지입니다. 우리는 뉴욕에 갈 필요가 없다. 세계가 서울에 온다.', start: 19840, end: 20036, style: 'large' },
+  { id: 's5-7',  type: 'stat',      text: '서울 공연 해외 관람객 비율: 63%', start: 20036, end: 20233, style: 'bold' },
+  { id: 's5-8',  type: 'narration', text: '63%의 관객이 외국에서 서울로 날아왔습니다.', start: 20233, end: 20429, style: 'large' },
+  { id: 's5-9',  type: 'narration', text: '이것이 한국 문화 관광의 새 패러다임입니다.', start: 20429, end: 20626, style: 'large' },
+  { id: 's5-10', type: 'narration', text: 'BTS가 서울을 문화 순례지로 만들었습니다.', start: 20626, end: 20822, style: 'large' },
+  { id: 's5-11', type: 'stat',      text: '한국 관광 수입 기여 추산: 연 3조 원 (BTS 효과)', start: 20822, end: 21019, style: 'bold' },
+  { id: 's5-12', type: 'caption',   text: '[출처: 한국관광공사, 2025]', start: 20920, end: 21019, style: 'small' },
+  { id: 's5-13', type: 'narration', text: '중심이 이동했습니다. 문화의 중심, 소비의 중심, 여행의 중심.', start: 21019, end: 21215, style: 'large' },
+
+  // ─── CLOSING (18:00~19:30 / 32400~35100프레임) ───
+  { id: 'cl-1',  type: 'heading',   text: '마무리: 우리가 배울 것', start: 21215, end: 21412, style: 'highlight' },
+  { id: 'cl-2',  type: 'narration', text: '다섯 개의 렌즈를 통해 우리는 무엇을 보았습니까?', start: 21412, end: 21608, style: 'large' },
+  { id: 'cl-3',  type: 'narration', text: '팩트: 규모는 역사적이다.', start: 21608, end: 21804, style: 'bold' },
+  { id: 'cl-4',  type: 'narration', text: '구조: 빙산의 4개 층이 동시에 작동한다.', start: 21804, end: 22001, style: 'bold' },
+  { id: 'cl-5',  type: 'narration', text: '팬덤: ARMY는 소비자가 아니라 공동창작자다.', start: 22001, end: 22197, style: 'bold' },
+  { id: 'cl-6',  type: 'narration', text: '변화: 언어, 플랫폼, 정치 세 가지를 바꿨다.', start: 22197, end: 22394, style: 'bold' },
+  { id: 'cl-7',  type: 'narration', text: '중심: 서울이 세계의 문화 수도가 되는 과정이다.', start: 22394, end: 22590, style: 'bold' },
+  { id: 'cl-8',  type: 'narration', text: '그러나 가장 중요한 것은 이것입니다.', start: 22590, end: 22787, style: 'large' },
+  { id: 'cl-9',  type: 'narration', text: 'BTS는 완성된 현상이 아닙니다. 이것은 진행 중인 문명적 사건입니다.', start: 22787, end: 22983, style: 'large' },
+];

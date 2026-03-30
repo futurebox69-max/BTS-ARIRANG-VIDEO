@@ -1,0 +1,24 @@
+{
+  "name": "bts-arirang-video",
+  "version": "1.0.0",
+  "description": "BTS ARIRANG 월드투어 분석 영상 - Remotion 자동 생성",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render src/index.tsx BTS-ARIRANG --codec=h264 --audio-codec=aac --output=output/BTS-ARIRANG-final.mp4",
+    "render:full": "remotion render src/index.tsx BTS-ARIRANG --codec=h264 --audio-codec=aac --output=output/BTS-ARIRANG-final.mp4",
+    "render:preview": "remotion render src/index.tsx BTS-ARIRANG --codec=h264 --frames=0-900 --output=output/preview.mp4"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@remotion/cli": "^4.0.0",
+    "fluent-ffmpeg": "^2.1.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "typescript": "^5.0.0"
+  }
+}

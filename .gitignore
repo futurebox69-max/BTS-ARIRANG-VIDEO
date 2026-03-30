@@ -1,0 +1,11 @@
+node_modules/
+dist/
+output/
+.remotion/
+*.mp4
+*.mov
+*.avi
+*.mp3
+public/narration.mp3
+qa_frames/
+.env

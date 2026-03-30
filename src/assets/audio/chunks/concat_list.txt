@@ -1,0 +1,7 @@
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_00.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_01.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_02.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_03.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_04.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_05.mp3'
+file 'C:/Users/futur/BTS-ARIRANG-VIDEO/src/assets/audio/chunks/chunk_06.mp3'

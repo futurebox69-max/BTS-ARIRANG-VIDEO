@@ -1,0 +1,118 @@
+{
+  "claude_code_permissions": {
+    "description": "BTS ARIRANG 영상 생성 프로젝트 - Remotion 자동 운영",
+    "version": "1.0",
+    "enabled": true,
+    
+    "execution": {
+      "allow_bash": true,
+      "allow_npm_install": true,
+      "allow_file_write": true,
+      "allow_file_read": true,
+      "dangerous_operations": false
+    },
+    
+    "npm_allowed_commands": [
+      "install",
+      "start",
+      "run",
+      "build",
+      "remotion render",
+      "remotion preview"
+    ],
+    
+    "bash_allowed_paths": [
+      "/home/claude/BTS-ARIRANG-VIDEO/**",
+      "/mnt/user-data/uploads/**",
+      "/mnt/user-data/outputs/**"
+    ],
+    
+    "automatic_operations": {
+      "file_generation": {
+        "enabled": true,
+        "auto_confirm": [
+          "*.ts",
+          "*.tsx",
+          "*.json",
+          "*.md"
+        ]
+      },
+      
+      "package_management": {
+        "enabled": true,
+        "auto_confirm_packages": [
+          "remotion",
+          "react",
+          "react-dom",
+          "@remotion/cli",
+          "@remotion/docs"
+        ],
+        "require_confirmation": []
+      },
+      
+      "rendering": {
+        "enabled": true,
+        "max_render_time_minutes": 120,
+        "auto_confirm_preview": true,
+        "require_confirmation_for_full_render": true
+      }
+    },
+    
+    "blocking_operations": {
+      "require_confirmation": [
+        "외부 API 호출 (ElevenLabs, Replicate 등)",
+        "전체 영상 렌더링 시작",
+        "출력 파일 삭제",
+        "프로젝트 폴더 삭제"
+      ]
+    },
+    
+    "progress_tracking": {
+      "enabled": true,
+      "output_file": "PROGRESS.md",
+      "update_on": [
+        "file_created",
+        "file_modified",
+        "bash_executed",
+        "error_occurred",
+        "phase_completed"
+      ]
+    },
+    
+    "error_handling": {
+      "log_location": "PROGRESS.md",
+      "auto_retry": {
+        "npm_install": 3,
+        "file_write": 2,
+        "bash_command": 1
+      },
+      "on_error": "log_and_continue"
+    },
+    
+    "timeline": {
+      "phase_1_init": "자동 (npm install 포함)",
+      "phase_2_code_gen": "자동 (파일 생성)",
+      "phase_3_assets": "확인 필요 (외부 파일)",
+      "phase_4_render_preview": "자동 (짧은 구간)",
+      "phase_4_render_full": "확인 필요 (1시간+)"
+    },
+    
+    "interruption_policy": {
+      "minor_decisions": "자동 진행",
+      "major_decisions": "PROGRESS.md에 기록 후 다음 실행 대기",
+      "unrecoverable_errors": "정지 및 PROGRESS.md에 상세 기록"
+    },
+    
+    "project_metadata": {
+      "name": "BTS ARIRANG World Tour Analysis Video",
+      "duration": "19분 30초 (1170초)",
+      "fps": 30,
+      "resolution": "1920x1080",
+      "codec": "H.264",
+      "output_format": "MP4",
+      "platform": "Remotion",
+      "framework": "React + TypeScript",
+      "estimated_render_time": "45분"
+    }
+  }
+}
